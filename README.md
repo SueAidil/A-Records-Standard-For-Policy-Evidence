@@ -11,3 +11,9 @@ more available, reliable, accessible and traceable through AI-assisted retrieval
 
 Research demonstration only. Not an approved KPM or Government of Malaysia system.
 Uses public or synthetic sample records only.
+
+## Screen mockups
+
+- `mockups/`: 9 clickable static HTML screens (deployable to Vercel; set the project's Root Directory to `mockups`)
+- `design/`: the source of those screens from the Claude Design canvas
+- `scripts/export_mockups.py`: rebuilds `mockups/` from `design/`

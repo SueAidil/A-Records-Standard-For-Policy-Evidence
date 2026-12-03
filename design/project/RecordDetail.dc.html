@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Record detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14202E;background:#F4F6F8}
+a{color:#0F5C6E}a:hover{color:#0A4251}
+.nv{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:#C9D8DE;text-decoration:none;font-size:14px}
+.nv:hover{background:#163B48;color:#fff}.nv.on{background:#1C4A59;color:#fff;font-weight:600}
+.card{background:#fff;border:1px solid #DDE3E8;border-radius:12px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#0F5C6E;color:#fff;font:600 14px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #C5CED6;background:#fff;color:#14202E;font:600 14px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.mono{font-family:'IBM Plex Mono',monospace}
+.ok{background:#E3F4EA;color:#17603A}.wa{background:#FFF1DB;color:#8A4B00}.it{background:#EEF1F4;color:#3D4B57}.pu{background:#E1F0F3;color:#0F5C6E}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{text-align:left;font-size:12px;color:#51616F;font-weight:600;padding:10px 12px;border-bottom:1px solid #DDE3E8;background:#F8FAFB}
+td{padding:12px;border-bottom:1px solid #EDF1F4;vertical-align:top}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 20px;font-size:14px}dt{color:#51616F;font-size:12px;font-weight:600;margin-bottom:2px}dd{margin:0}
+.step{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;background:#F3FAF6;border:1px solid #CDE9D7;font-size:13px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6F8">
+<nav aria-label="Main navigation" style="flex:1 1 220px;max-width:280px;background:#0E2A35;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:6px 10px 18px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FD1C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg><div><div style="color:#fff;font-weight:700;font-size:15px;line-height:1.2">Policy Evidence Finder</div><div style="color:#9FB6BF;font-size:12px">AI-ready records · MVP</div></div></div>
+<a class="nv" href="Main.dc.html">Dashboard</a>
+<a class="nv" href="Search.dc.html">Evidence search</a>
+<a class="nv on" href="RecordsList.dc.html">Records</a>
+<a class="nv" href="RecordNew.dc.html">Register record</a>
+<div style="margin-top:auto;padding:14px 12px 6px;border-top:1px solid #1F4553;color:#9FB6BF;font-size:12px;line-height:1.6">Signed in as<br><span style="color:#fff;font-weight:600;font-size:13px">Hafiz Rahman</span><br>Records officer · Clearance: Restricted (test)</div>
+<a class="nv" href="SignIn.dc.html">Sign out</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding-bottom:48px">
+<div style="background:#FFF4E0;color:#7A4300;font-size:13px;padding:8px 32px;border-bottom:1px solid #F3D9A8">Research prototype · synthetic sample records only · not an official KPM or Government of Malaysia system</div>
+<div style="max-width:1160px;margin:0 auto;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<nav aria-label="Breadcrumb" style="font-size:14px"><a href="RecordsList.dc.html">Records</a> <span style="color:#51616F">/ KPM-SYN-2024-0031</span></nav>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start">
+<div><h1 style="margin:0;font-size:28px;font-weight:700">Evaluation of the School Connectivity Programme</h1>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><span class="mono" style="font-size:14px">KPM-SYN-2024-0031</span><span class="chip ok">Active</span><span class="chip it">Internal</span><span class="chip ok">Searchable</span><span class="chip ok">Metadata 16 / 16</span></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" type="button">Edit metadata</button><a class="btn" href="#upload">Upload new version</a></div>
+</div>
+<section class="card" aria-labelledby="mt"><h2 id="mt" style="margin:0 0 16px;font-size:16px">Metadata</h2>
+<dl>
+<div><dt>Document type</dt><dd>Research &amp; evaluation</dd></div>
+<div><dt>Policy area</dt><dd>Digital education</dd></div>
+<div><dt>Authoring agency</dt><dd>Educational Technology Division (sample)</dd></div>
+<div><dt>Date created · approved</dt><dd>2 Sep 2024 · 18 Nov 2024</dd></div>
+<div><dt>Keywords</dt><dd>connectivity; bandwidth; rural schools; online learning</dd></div>
+<div><dt>Retention</dt><dd>Permanent (policy record)</dd></div>
+<div style="grid-column:1/-1"><dt>Summary</dt><dd>Evaluates the rollout of school internet connectivity, comparing urban and rural schools on bandwidth, reliability and classroom use.</dd></div>
+<div style="grid-column:1/-1"><dt>Evidence context</dt><dd>Evidence on whether connectivity is a barrier to digital education policy implementation.</dd></div>
+<div><dt>Related decision</dt><dd>Digital education plan (sample)</dd></div>
+<div><dt>Source</dt><dd>Sample collection, batch 1</dd></div>
+</dl></section>
+<section class="card" aria-labelledby="pp"><h2 id="pp" style="margin:0 0 14px;font-size:16px">Processing · v2 (current)</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<div class="step"><b>1 · Stored</b><span>Private storage · 2.1 MB</span></div>
+<div class="step"><b>2 · Checksum</b><span class="mono" style="font-size:12px">sha256 a13d…77f2</span></div>
+<div class="step"><b>3 · Extracted</b><span>38 pages of text</span></div>
+<div class="step"><b>4 · Chunked</b><span>96 passages, all with page refs</span></div>
+<div class="step"><b>5 · Embedded</b><span>96 / 96 · Ready</span></div>
+</div>
+<p style="margin:12px 0 0;font-size:13px;color:#51616F">Processed 29 Nov 2026, 15:04 · 41 seconds</p>
+</section>
+<section class="card" aria-labelledby="vh" style="padding:0;overflow-x:auto"><h2 id="vh" style="margin:0;padding:20px 20px 12px;font-size:16px">Version history</h2>
+<table><thead><tr><th scope="col">Version</th><th scope="col">File</th><th scope="col">Uploaded</th><th scope="col">Status</th><th scope="col">Cited in answers</th></tr></thead><tbody>
+<tr><td><b>v2</b> <span class="chip pu">Current</span></td><td>connectivity-eval-v2.pdf<div class="mono" style="font-size:12px;color:#51616F">sha256 a13d…77f2</div></td><td>29 Nov 2026<div style="font-size:12px;color:#51616F">Hafiz Rahman</div></td><td><span class="chip ok">Ready</span></td><td>4</td></tr>
+<tr><td><b>v1</b> <span class="chip wa">Superseded</span></td><td>connectivity-eval-v1.pdf<div class="mono" style="font-size:12px;color:#51616F">sha256 5c02…b9e4</div></td><td>12 Oct 2026<div style="font-size:12px;color:#51616F">Hafiz Rahman</div></td><td><span class="chip ok">Ready · still searchable, labelled</span></td><td>12 <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#51616F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>locked: cited versions can't be changed or deleted</span></td></tr>
+</tbody></table></section>
+<section id="upload" class="card" aria-labelledby="nu" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div><h2 id="nu" style="margin:0;font-size:16px">Upload a new version</h2><p style="margin:4px 0 0;font-size:14px;color:#51616F">Becomes v3 and current. v2 is kept and marked superseded. The same file twice is refused.</p></div>
+<label class="btn2" for="nf" style="cursor:pointer">Choose file</label><input id="nf" type="file" style="position:absolute;width:1px;height:1px;opacity:0">
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

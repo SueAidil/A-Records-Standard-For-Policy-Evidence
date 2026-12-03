@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evaluation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14202E;background:#F4F6F8}
+a{color:#0F5C6E}a:hover{color:#0A4251}
+.nv{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:#C9D8DE;text-decoration:none;font-size:14px}
+.nv:hover{background:#163B48;color:#fff}.nv.on{background:#1C4A59;color:#fff;font-weight:600}
+.card{background:#fff;border:1px solid #DDE3E8;border-radius:12px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#0F5C6E;color:#fff;font:600 14px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #C5CED6;background:#fff;color:#14202E;font:600 14px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.mono{font-family:'IBM Plex Mono',monospace}
+.lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.in{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #C5CED6;border-radius:8px;font:14px 'IBM Plex Sans',sans-serif;background:#fff;color:#14202E}
+.ok{background:#E3F4EA;color:#17603A}.wa{background:#FFF1DB;color:#8A4B00}.it{background:#EEF1F4;color:#3D4B57}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{text-align:left;font-size:12px;color:#51616F;font-weight:600;padding:10px 12px;border-bottom:1px solid #DDE3E8;background:#F8FAFB}
+td{padding:12px;border-bottom:1px solid #EDF1F4;vertical-align:top}
+tr.sel td{background:#F0F8FA}
+.k{color:#51616F;font-size:13px;font-weight:600}.v{font-size:30px;font-weight:700;margin-top:6px}
+.sc{display:flex;gap:6px}.sc label{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #C5CED6;border-radius:8px;font-weight:600;cursor:pointer}.sc input{position:absolute;opacity:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6F8">
+<nav aria-label="Main navigation" style="flex:1 1 220px;max-width:280px;background:#0E2A35;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:6px 10px 18px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FD1C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg><div><div style="color:#fff;font-weight:700;font-size:15px;line-height:1.2">Policy Evidence Finder</div><div style="color:#9FB6BF;font-size:12px">AI-ready records · MVP</div></div></div>
+<a class="nv" href="Main.dc.html">Dashboard</a>
+<a class="nv" href="Search.dc.html">Evidence search</a>
+<a class="nv" href="RecordsList.dc.html">Records</a>
+<a class="nv on" href="Evaluation.dc.html">Evaluation</a>
+<div style="margin-top:auto;padding:14px 12px 6px;border-top:1px solid #1F4553;color:#9FB6BF;font-size:12px;line-height:1.6">Signed in as<br><span style="color:#fff;font-weight:600;font-size:13px">Dr. Lim Mei Ling</span><br>Evaluator · Clearance: Internal</div>
+<a class="nv" href="SignIn.dc.html">Sign out</a>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding-bottom:48px">
+<div style="background:#FFF4E0;color:#7A4300;font-size:13px;padding:8px 32px;border-bottom:1px solid #F3D9A8">Research prototype · synthetic sample records only · not an official KPM or Government of Malaysia system</div>
+<div style="max-width:1160px;margin:0 auto;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><h1 style="margin:0;font-size:28px;font-weight:700">Evaluation</h1><p style="margin:4px 0 0;color:#51616F;font-size:15px">Judge logged answers against the brief's measures. Results feed the capstone evaluation report.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><select class="in" aria-label="Question set" style="width:auto"><option>Golden set · 40 questions</option><option>All logged questions</option></select><button class="btn2" type="button">Export CSV</button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+<div class="card"><div class="k">Retrieval accuracy</div><div class="v">27 / 30</div><div style="font-size:13px;color:#51616F">expected record in top 8</div></div>
+<div class="card"><div class="k">Traceability</div><div class="v">100%</div><div style="font-size:13px;color:#51616F">answers with valid citations</div></div>
+<div class="card"><div class="k">Correct refusals</div><div class="v">9 / 10</div><div style="font-size:13px;color:#51616F">unanswerable → insufficient</div></div>
+<div class="card"><div class="k">Faithfulness</div><div class="v">4.4 / 5</div><div style="font-size:13px;color:#51616F">mean of judged answers</div></div>
+<div class="card"><div class="k">Latency · cost</div><div class="v">3.1 s</div><div style="font-size:13px;color:#51616F">median · tokens logged</div></div>
+</div>
+<p style="margin:-8px 0 0;font-size:12px;color:#51616F">Sample figures to show the layout. Real values appear after the evaluation runs.</p>
+<section class="card" aria-labelledby="cmp">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 id="cmp" style="margin:0;font-size:16px">Comparison run: does records readiness change retrieval?</h2><span class="chip it">Not run yet</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;font-size:14px">
+<div style="border:1px solid #DDE3E8;border-radius:10px;padding:14px"><b>A · Full metadata standard</b><div style="color:#51616F;margin-top:6px">Retrieval accuracy [pending] · Faithfulness [pending] · Refusals [pending]</div></div>
+<div style="border:1px solid #DDE3E8;border-radius:10px;padding:14px"><b>B · Minimal metadata (title only)</b><div style="color:#51616F;margin-top:6px">Retrieval accuracy [pending] · Faithfulness [pending] · Refusals [pending]</div></div>
+</div>
+<button class="btn" type="button" style="margin-top:14px">Run comparison on golden set</button>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="card" aria-labelledby="ql" style="flex:999 1 560px;min-width:0;padding:0;overflow-x:auto"><h2 id="ql" style="margin:0;padding:20px 20px 12px;font-size:16px">Query log</h2>
+<table><thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Top match</th><th scope="col">Relevance</th><th scope="col">Faithful</th></tr></thead><tbody>
+<tr class="sel"><td><a href="Verify.dc.html">Evidence for digital education policy implementation</a><div class="mono" style="font-size:12px;color:#51616F">Q-20261203-0042 · golden #04</div></td><td><span class="chip ok">3 citations</span></td><td>0.82</td><td>Not judged</td><td>Not judged</td></tr>
+<tr><td>Budget for school solar panels in 2027<div class="mono" style="font-size:12px;color:#51616F">Q-20261203-0041 · golden #33 (unanswerable)</div></td><td><span class="chip wa">Insufficient</span></td><td>0.41</td><td>n/a</td><td><span class="chip ok">Correct refusal</span></td></tr>
+<tr><td>Findings on teacher digital readiness<div class="mono" style="font-size:12px;color:#51616F">Q-20261202-0037 · golden #07</div></td><td><span class="chip ok">2 citations</span></td><td>0.77</td><td>5</td><td>5</td></tr>
+<tr><td>Rural school connectivity constraints<div class="mono" style="font-size:12px;color:#51616F">Q-20261202-0031 · golden #11</div></td><td><span class="chip ok">2 citations</span></td><td>0.79</td><td>4</td><td>4</td></tr>
+<tr><td>Guidance on energy-efficient school buildings<div class="mono" style="font-size:12px;color:#51616F">Q-20261202-0028 · golden #15</div></td><td><span class="chip wa">Insufficient</span></td><td>0.58</td><td>n/a</td><td><span class="chip wa">Missed: record not searchable</span></td></tr>
+</tbody></table></section>
+<form class="card" aria-labelledby="jd" style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+<h2 id="jd" style="margin:0;font-size:16px">Judge Q-20261203-0042</h2>
+<fieldset style="border:0;margin:0;padding:0"><legend class="lbl">Retrieval relevance (1–5)</legend><div class="sc"><input type="radio" name="r" id="r1"><label for="r1">1</label><input type="radio" name="r" id="r2"><label for="r2">2</label><input type="radio" name="r" id="r3"><label for="r3">3</label><input type="radio" name="r" id="r4"><label for="r4">4</label><input type="radio" name="r" id="r5"><label for="r5" style="background:#0F5C6E;color:#fff;border-color:#0F5C6E">5</label></div></fieldset>
+<fieldset style="border:0;margin:0;padding:0"><legend class="lbl">Answer faithfulness (1–5)</legend><div class="sc"><input type="radio" name="f" id="f1"><label for="f1">1</label><input type="radio" name="f" id="f2"><label for="f2">2</label><input type="radio" name="f" id="f3"><label for="f3">3</label><input type="radio" name="f" id="f4"><label for="f4" style="background:#0F5C6E;color:#fff;border-color:#0F5C6E">4</label><input type="radio" name="f" id="f5"><label for="f5">5</label></div></fieldset>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:44px"><input type="checkbox" checked style="width:20px;height:20px">Every claim traces to a cited passage</label>
+<div><label class="lbl" for="nt">Notes</label><textarea class="in" id="nt" rows="3">Citation 2 uses superseded v1; still accurate for the claim.</textarea></div>
+<button class="btn" type="button">Save judgement</button>
+</form>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
