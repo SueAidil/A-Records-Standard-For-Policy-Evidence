@@ -1,6 +1,6 @@
 # ARCHITECTURE: Policy Evidence Finder (AI-ready records MVP)
 
-> v0.3, 4 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
+> v0.4, 4 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
 > Status: **decisions settled; MVP cut to 8 tickets (section 15)**. Ticket 1 in progress.
 > Source of truth: this file. Tickets are derived from it; a ticket that changes the design updates this file in the same commit.
 
@@ -21,7 +21,7 @@
 
 | # | Decision | Decided | Reason |
 |---|---|---|---|
-| D1 | Web framework | **Next.js (App Router) + TypeScript** | Matches the capstone brief the build is assessed against |
+| D1 | Web framework | **Next.js 16 (App Router) + TypeScript** (upgraded from 15 in T2: `@neon/auth` needs Next 16; middleware is now `src/proxy.ts`) | Matches the capstone brief the build is assessed against |
 | D2 | AI providers | **Claude** for answers, **Voyage AI** for embeddings | One provider per job; v1 is English only; separate keys and spending limits |
 | D3 | File storage | **Vercel Blob, private store**; files served **only** through `GET /api/files/:versionId`. Confirm private access in P1; fallback **Cloudflare R2** | Same platform as hosting; files must stay private; databases are bad at large files (book 3.4) |
 | D4 | Hosting region | **Singapore** for both Vercel functions and Neon | Nearest to Malaysia; server and database in the same region (book 2.7) |
@@ -227,7 +227,8 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 - Migrations: `npm run db:generate` → review the file → rehearse on a Neon branch → I apply to production. Changes are additive first.
 - Backups: note the Neon restore window. The restore drill is **deferred** until before any real use.
 - **Database set-up (4 Dec 2026):** Neon project `policy-evidence-db` (Singapore, Postgres 17) with branches `main` (production, empty until T8) and `dev` (previews; migration 0000 applied). `DATABASE_URL` is a **sensitive, preview-only** Vercel variable pointing at `dev`. Neon is connected directly (Neon connector), not through the Vercel Marketplace, so per-preview database branches are not automatic: all previews share `dev`.
-- Required env vars: `DATABASE_URL`, `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back), auth config.
+- **Sign-in set-up (T2):** Neon Auth (Managed Better Auth, `@neon/auth`) enabled on the `dev` branch: email + password only, **sign-up disabled**, shared Google sign-in removed, password reset by emailed link (Neon's shared sender), sessions revoked on reset. Trusted origin: the `ticket-2-access` preview alias (each new preview alias must be added). Test users: one per role, linked in `users`; people set their own passwords at `/forgot-password`.
+- Required env vars: `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (created by the owner in Vercel, never handled by the AI agent), `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back).
 
 ---
 
@@ -240,7 +241,7 @@ src/
     search/                verify/[queryId]/ evaluation/           admin/users/
     api/  records/ versions/ files/ search/ ask/ queries/ evaluation/ admin/
   lib/
-    db/schema.ts  db/client.ts        auth/guard.ts       validation/
+    db/schema.ts  db/client.ts        auth/{server,guard,access,origin}.ts   validation/
     records/metadata-standard.ts      (required fields, completeness)
     ingest/extract.ts chunk.ts header.ts embed.ts
     retrieval/search.ts answer.ts cite-check.ts
@@ -315,6 +316,7 @@ tests/           (unit + route tests; golden question set for evaluation)
 
 ## 17. Change log
 
+- **v0.4 (4 Dec 2026):** T2 design notes: Next.js 15 → 16 (required by `@neon/auth`), middleware → `src/proxy.ts`; Neon Auth set-up and env vars (§11); `audit_log` made append-only by a database trigger (migration 0001).
 - **v0.3 (4 Dec 2026):** MVP cut from 18 to 8 tickets by merging; deferred the admin users page, scoring screen, search filters, processing retry, evaluation tables and restore drill (section 15). Ticket references across sections renumbered. Hosting and builds on Vercel (project `policy-evidence-mvp`, Singapore); builds and tests run in a Vercel Sandbox.
 - **v0.2 (3 Dec 2026):** D1–D5 decided; added D6 (metadata header in embeddings), D7 (no background job; 20 MB cap), D8 (TICKETS.md as the ticket spec). `audit_log` moved into the first migration. Added `index_profile`, `header_text`, cost estimate, `golden_questions`, `eval_runs`. Added `/api/search` and `/api/evaluation/runs`. Preview deploys from T1. Section 15 replaced with 18 tickets mapped to sections; full cards in TICKETS.md. Docs live at the repo root (existing layout).
 - **v0.1 (3 Dec 2026):** first draft.

@@ -59,7 +59,8 @@
 ## T2. Access
 - **Goal:** only invited users get in, and every request knows who they are and what they may see.
 - **Builds:** §3, §4 (`/sign-in`), §6 (`rate_limit_buckets`), §9, §10
-- **Scope:** Neon Auth sign-in linked to `users`; `lib/auth/guard.ts` (`requireRole`, `canSee`, 404 rule); middleware with Origin check; DB-counted rate limiter; append-only audit writer; seed script with one user per role (replaces the deferred admin page)
+- **Scope:** Neon Auth sign-in linked to `users` (sign-up off; `/sign-in`, `/forgot-password`, `/reset-password`, `/me`); `lib/auth/access.ts` (pure decisions) + `guard.ts` (`requireAccess`, 404 rule); `proxy.ts` with Origin check; DB-counted rate limiter (sign-in, password reset); audit writer with a database trigger that refuses UPDATE/DELETE; test users linked via `db/seed/` (replaces the deferred admin page)
+- **Status (4 Dec 2026):** built; migration 0001 applied to `dev`; 4 test users linked. Needs `NEON_AUTH_COOKIE_SECRET` set by the owner in Vercel before sign-in works on the preview.
 - **Acceptance:** each seeded user signs in and sees their role and clearance; signed-out users go to `/sign-in`; going past a limit shows a friendly 429.
 - **Tests:** every role × classification pair; signed out → 401; wrong role → 403; record above clearance → 404; limit counted across requests; audit rows cannot be updated.
 - **Checkpoint:** review with you.
