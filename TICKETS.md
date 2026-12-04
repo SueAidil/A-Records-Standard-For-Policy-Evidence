@@ -70,6 +70,7 @@
 - **Builds:** §0, §4 (`/records`, `/records/new`), §5 (`GET/POST /api/records`, `PATCH /api/records/:id`), §6
 - **Scope:** `lib/records/metadata-standard.ts` (fields by category, required vs optional, allowed values, Record ID format); `completeness()` and `isSearchable()`; register form, edit metadata (audited), records list flagging incomplete records; records above clearance never listed
 - **Acceptance:** a full sample record shows 100%; one with gaps is flagged with the missing fields; a policy officer cannot open `/records/new`.
+- **Status (4 Dec 2026):** built. Standard in `src/lib/records/metadata-standard.ts` (16 elements in 7 categories; 6 needed to save, 13 needed to be complete). Records officers **and admins** may register/edit (§3 gives admin "all"). A menu bar shows pages as they land. Three `[Synthetic test]` demo records seeded on `dev` (one per case: complete, incomplete, restricted).
 - **Tests:** completeness maths; invalid Record ID; duplicate → 409; invalid field → 400; policy officer POST → 403; above clearance → 404 and absent from list.
 
 ## T4. Ingestion
