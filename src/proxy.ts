@@ -4,12 +4,12 @@ import { isOriginAllowed, isProtectedPage } from "@/lib/auth/origin";
 import { getAuth } from "@/lib/auth/server";
 
 /**
- * Runs before every request (ARCHITECTURE.md §9):
+ * Next.js 16 "proxy" (formerly middleware). Runs before every request (ARCHITECTURE.md §9):
  * 1. data-changing API calls must come from our own site (Origin check);
  * 2. protected pages need a session, otherwise the visitor goes to /sign-in.
  * Role and clearance are checked again on the server for every page and route (guard.ts).
  */
-export default async function middleware(req: NextRequest) {
+export default async function proxy(req: NextRequest) {
   const allowed = isOriginAllowed({
     method: req.method,
     pathname: req.nextUrl.pathname,
