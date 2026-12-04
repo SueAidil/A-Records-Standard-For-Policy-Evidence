@@ -8,6 +8,13 @@
       "when": 1796359405318,
       "tag": "0000_core_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796362315118,
+      "tag": "0001_rate_limits_audit_guard",
+      "breakpoints": true
     }
   ]
 }
