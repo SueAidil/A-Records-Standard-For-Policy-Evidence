@@ -1,6 +1,6 @@
 # ARCHITECTURE: Policy Evidence Finder (AI-ready records MVP)
 
-> v0.4, 4 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
+> v0.5, 4 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
 > Status: **decisions settled; MVP cut to 8 tickets (section 15)**. Ticket 1 in progress.
 > Source of truth: this file. Tickets are derived from it; a ticket that changes the design updates this file in the same commit.
 
@@ -113,8 +113,8 @@ All routes check sign-in, role and clearance on the server and validate input wi
 | Method & route | Who | Does | Codes | Ticket |
 |---|---|---|---|---|
 | `GET /api/records` | all | List visible records (fields the screen needs only) | 200, 401 | T3 |
-| `POST /api/records` | records officer | Create a record with metadata | 201, 400, 401, 403, 409 (duplicate Record ID) | T3 |
-| `PATCH /api/records/:id` | records officer | Edit metadata (not file content); rebuilds chunk headers | 200, 400, 404 | T3, T4 |
+| `POST /api/records` | records officer, admin | Create a record with metadata | 201, 400, 401, 403, 409 (duplicate Record ID) | T3 |
+| `PATCH /api/records/:id` | records officer, admin | Edit metadata (not file content); rebuilds chunk headers | 200, 400, 404 | T3, T4 |
 | `POST /api/records/:id/versions` | records officer | Upload a new version: checksum, store, start processing | 201, 400 (type/size), 404, 409 (same checksum), 429 | T4 |
 | `POST /api/versions/:id/process` | records officer | Retry failed processing (**deferred**: re-upload instead) | 202, 404, 409 | deferred |
 | `GET /api/files/:versionId` | ≤ clearance | Stream the original file after an access check | 200, 404 | T4 |
@@ -317,6 +317,7 @@ tests/           (unit + route tests; golden question set for evaluation)
 
 ## 17. Change log
 
+- **v0.5 (4 Dec 2026):** T3: the records standard is code (`lib/records/metadata-standard.ts`): 16 elements in 7 categories, "needed to save" vs "needed to be complete"; admins may also register/edit records; nobody can classify a record above their own clearance.
 - **v0.4 (4 Dec 2026):** T2 design notes: Next.js 15 → 16 (required by `@neon/auth`), middleware → `src/proxy.ts`; Neon Auth set-up and env vars (§11); `audit_log` made append-only by a database trigger (migration 0001).
 - **v0.3 (4 Dec 2026):** MVP cut from 18 to 8 tickets by merging; deferred the admin users page, scoring screen, search filters, processing retry, evaluation tables and restore drill (section 15). Ticket references across sections renumbered. Hosting and builds on Vercel (project `policy-evidence-mvp`, Singapore); builds and tests run in a Vercel Sandbox.
 - **v0.2 (3 Dec 2026):** D1–D5 decided; added D6 (metadata header in embeddings), D7 (no background job; 20 MB cap), D8 (TICKETS.md as the ticket spec). `audit_log` moved into the first migration. Added `index_profile`, `header_text`, cost estimate, `golden_questions`, `eval_runs`. Added `/api/search` and `/api/evaluation/runs`. Preview deploys from T1. Section 15 replaced with 18 tickets mapped to sections; full cards in TICKETS.md. Docs live at the repo root (existing layout).
