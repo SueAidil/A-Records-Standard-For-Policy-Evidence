@@ -39,6 +39,8 @@ Out (not in version 1), with the reason:
 - As an evaluator, I can review logged questions, passages and answers, so that I can measure relevance, faithfulness and traceability.
 - As an admin, I can invite users and assign roles, so that people only see records their classification allows.
 
+> **MVP note (4 Dec 2026):** two stories are narrowed for the MVP (ARCHITECTURE.md §15). Admins add users and roles through a seed script; the admin page comes after the MVP. Evaluators review logged questions in the app and score relevance and faithfulness in the exported CSV; the scoring screen comes after the MVP.
+
 ## Data, money and people
 We store: records (metadata), record versions (file, checksum), text chunks and their embeddings, users and roles, questions, answers and citations.
 Money: no payments. Every question and every embedding is a paid AI call, kept within a hard spending limit and a per-user rate limit.

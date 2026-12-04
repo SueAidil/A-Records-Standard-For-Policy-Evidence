@@ -1,7 +1,7 @@
 # ARCHITECTURE: Policy Evidence Finder (AI-ready records MVP)
 
-> v0.2, 3 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
-> Status: **decisions settled (section 1); for review with TICKETS.md**. Nothing here is built yet.
+> v0.3, 4 December 2026. Turns `BRIEF.md` into a build plan. Read with `AGENTS.md` and `TICKETS.md`.
+> Status: **decisions settled; MVP cut to 8 tickets (section 15)**. Ticket 1 in progress.
 > Source of truth: this file. Tickets are derived from it; a ticket that changes the design updates this file in the same commit.
 
 ---
@@ -94,15 +94,15 @@ Each user has a `clearance`. A record is visible only when `record.access_classi
 
 | Page | Route | Role | Purpose (brief story) | Ticket |
 |---|---|---|---|---|
-| Sign in | `/sign-in` | all | Managed sign-in (invited users only) | T3 |
-| Dashboard | `/dashboard` | all | Counts by policy area, type and processing status; metadata completeness %; cost; search box | T14 |
-| Records list | `/records` | officer+ | Filter by area, type, status; flag incomplete metadata | T6 |
-| Register record | `/records/new` | records officer | Metadata form (standard) | T6 |
-| Record detail | `/records/[recordId]` | ≤ clearance | Metadata, version history, processing status; upload a new version (records officer) | T7, T9 |
-| Evidence search | `/search` | all | Ask a question → answer, citations, excerpts, or "insufficient evidence" | T10, T12 |
-| Verification | `/verify/[queryId]` | owner of query, evaluator | Each citation: title, Record ID, version, page/section, passage, link to original at that page | T13 |
-| Evaluation | `/evaluation` | evaluator | Query log, retrieved passages, scores, comparison results; export CSV for the report | T15, T16 |
-| Users | `/admin/users` | admin | Invite, role, clearance | T17 |
+| Sign in | `/sign-in` | all | Managed sign-in (invited users only) | T2 |
+| Dashboard | `/dashboard` | all | Counts by policy area, type and processing status; metadata completeness %; cost; search box | T7 |
+| Records list | `/records` | officer+ | Filter by area, type, status; flag incomplete metadata | T3 |
+| Register record | `/records/new` | records officer | Metadata form (standard) | T3 |
+| Record detail | `/records/[recordId]` | ≤ clearance | Metadata, version history, processing status; upload a new version (records officer) | T4 |
+| Evidence search | `/search` | all | Ask a question → answer, citations, excerpts, or "insufficient evidence" | T5, T6 |
+| Verification | `/verify/[queryId]` | owner of query, evaluator | Each citation: title, Record ID, version, page/section, passage, link to original at that page | T6 |
+| Evaluation | `/evaluation` | evaluator | Query log and comparison results; export CSV for the report (scoring done in the CSV) | T7 |
+| Users | `/admin/users` | admin | Invite, role, clearance (**deferred**: users added by seed script) | deferred |
 
 ---
 
@@ -112,19 +112,19 @@ All routes check sign-in, role and clearance on the server and validate input wi
 
 | Method & route | Who | Does | Codes | Ticket |
 |---|---|---|---|---|
-| `GET /api/records` | all | List visible records (fields the screen needs only) | 200, 401 | T6 |
-| `POST /api/records` | records officer | Create a record with metadata | 201, 400, 401, 403, 409 (duplicate Record ID) | T6 |
-| `PATCH /api/records/:id` | records officer | Edit metadata (not file content); rebuilds chunk headers | 200, 400, 404 | T6, T9 |
-| `POST /api/records/:id/versions` | records officer | Upload a new version: checksum, store, start processing | 201, 400 (type/size), 404, 409 (same checksum), 429 | T7 |
-| `POST /api/versions/:id/process` | records officer | Retry failed processing | 202, 404, 409 | T9 |
-| `GET /api/files/:versionId` | ≤ clearance | Stream the original file after an access check | 200, 404 | T7 |
-| `POST /api/search` | all | Question → filtered vector search → passages only (no LLM) | 200, 400, 429 | T10 |
-| `POST /api/ask` | all | Question → retrieval → answer + citations, logged | 200, 400, 429, 503 (AI provider down) | T11 |
-| `GET /api/queries/:id` | owner, evaluator | One logged query with citations | 200, 404 | T13 |
-| `GET /api/evaluation/queries` | evaluator | Query log (paged), CSV export | 200, 403 | T15 |
-| `POST /api/evaluation/judgements` | evaluator | Score relevance and faithfulness | 201, 400 | T15 |
-| `POST /api/evaluation/runs` | evaluator | Run the golden set under an index profile (full / minimal) | 202, 400, 429 | T16 |
-| `POST /api/admin/users` / `PATCH` | admin | Invite, set role and clearance | 201/200, 400, 403 | T17 |
+| `GET /api/records` | all | List visible records (fields the screen needs only) | 200, 401 | T3 |
+| `POST /api/records` | records officer | Create a record with metadata | 201, 400, 401, 403, 409 (duplicate Record ID) | T3 |
+| `PATCH /api/records/:id` | records officer | Edit metadata (not file content); rebuilds chunk headers | 200, 400, 404 | T3, T4 |
+| `POST /api/records/:id/versions` | records officer | Upload a new version: checksum, store, start processing | 201, 400 (type/size), 404, 409 (same checksum), 429 | T4 |
+| `POST /api/versions/:id/process` | records officer | Retry failed processing (**deferred**: re-upload instead) | 202, 404, 409 | deferred |
+| `GET /api/files/:versionId` | ≤ clearance | Stream the original file after an access check | 200, 404 | T4 |
+| `POST /api/search` | all | Question → filtered vector search → passages only (no LLM) | 200, 400, 429 | T5 |
+| `POST /api/ask` | all | Question → retrieval → answer + citations, logged | 200, 400, 429, 503 (AI provider down) | T5 |
+| `GET /api/queries/:id` | owner, evaluator | One logged query with citations | 200, 404 | T6 |
+| `GET /api/evaluation/queries` | evaluator | Query log (paged), CSV export | 200, 403 | T7 |
+| `POST /api/evaluation/judgements` | evaluator | Score relevance and faithfulness (**deferred**: scored in the CSV) | 201, 400 | deferred |
+| `POST /api/evaluation/runs` | evaluator | Run the golden set under an index profile (**MVP: a script, not a route**) | 202, 400, 429 | T7 (script) |
+| `POST /api/admin/users` / `PATCH` | admin | Invite, set role and clearance | 201/200, 400, 403 | deferred |
 
 ---
 
@@ -134,18 +134,18 @@ Written in Drizzle `schema.ts`. Changes ship as **generated migration files**, n
 
 | Table | Key columns | Rules (constraints) | Migration in |
 |---|---|---|---|
-| `users` | id, auth_user_id, name, email, role, clearance, created_at | unique email; role and clearance from fixed lists | T2 |
-| `records` | id, **record_id** (e.g. `KPM-POL-2026-0001`), title, document_type, policy_area, keywords[], authoring_agency, author, summary, evidence_context, findings, related_decision, date_created, date_approved, status, access_classification, retention_category, metadata_complete, created_by, timestamps | unique record_id; required fields not null; status ∈ {draft, active, superseded, withdrawn}; **searchable only if metadata_complete and status ∈ {active, superseded}** | T2 |
-| `record_versions` | id, record_fk, version_label, file_key, file_name, file_format, size_bytes, **sha256**, source_reference, processing_status, processing_error, is_current, uploaded_by, uploaded_at | unique (record, version_label); unique (record, sha256); **append-only: no update of the file or delete once cited**; one is_current per record | T2 |
-| `audit_log` | actor_fk, action, entity, entity_id, detail, at | append-only; registrations, uploads, metadata edits, role changes, processing failures | T2 |
-| `rate_limit_buckets` | key, window_start, count | counted in the database, never in memory (book 4.4) | T4 |
-| `chunks` | id, version_fk, chunk_index, **index_profile** (`full` \| `minimal`), text, **header_text**, page_start, page_end, section_heading, token_count, **embedding vector(N)** | unique (version, chunk_index, index_profile); HNSW index on embedding; N fixed by the embedding model in one place; the app searches `full` only | T9 |
-| `queries` | id, user_fk, question, index_profile, status (answered / insufficient / error), answer_text, llm_model, embedding_model, top_similarity, latency_ms, tokens_in, tokens_out, cost_estimate, eval_run_fk (nullable), created_at | the **snapshot of each answer**: never edited after it's written | T11 |
-| `query_results` | query_fk, chunk_fk, rank, similarity, sent_to_llm | everything retrieved, cited or not (for retrieval evaluation) | T11 |
-| `citations` | query_fk, chunk_fk, **record_version_fk**, page, order | chunk must be in `query_results` for the same query (checked in code) | T11 |
-| `judgements` | query_fk, evaluator_fk, relevance (1–5), faithfulness (1–5), traceable (bool), notes | one per evaluator per query | T15 |
-| `golden_questions` | id, question, expected_record_ids[], answerable (bool), notes | written in P2, **before** any testing; loaded by seed script | T16 |
-| `eval_runs` | id, index_profile, started_by, started_at, finished_at, summary (json) | one row per comparison run | T16 |
+| `users` | id, auth_user_id, name, email, role, clearance, created_at | unique email; role and clearance from fixed lists | T1 |
+| `records` | id, **record_id** (e.g. `KPM-POL-2026-0001`), title, document_type, policy_area, keywords[], authoring_agency, author, summary, evidence_context, findings, related_decision, date_created, date_approved, status, access_classification, retention_category, metadata_complete, created_by, timestamps | unique record_id; required fields not null; status ∈ {draft, active, superseded, withdrawn}; **searchable only if metadata_complete and status ∈ {active, superseded}** | T1 |
+| `record_versions` | id, record_fk, version_label, file_key, file_name, file_format, size_bytes, **sha256**, source_reference, processing_status, processing_error, is_current, uploaded_by, uploaded_at | unique (record, version_label); unique (record, sha256); **append-only: no update of the file or delete once cited**; one is_current per record | T1 |
+| `audit_log` | actor_fk, action, entity, entity_id, detail, at | append-only; registrations, uploads, metadata edits, role changes, processing failures | T1 |
+| `rate_limit_buckets` | key, window_start, count | counted in the database, never in memory (book 4.4) | T2 |
+| `chunks` | id, version_fk, chunk_index, **index_profile** (`full` \| `minimal`), text, **header_text**, page_start, page_end, section_heading, token_count, **embedding vector(N)** | unique (version, chunk_index, index_profile); HNSW index on embedding; N fixed by the embedding model in one place; the app searches `full` only | T4 |
+| `queries` | id, user_fk, question, index_profile, status (answered / insufficient / error), answer_text, llm_model, embedding_model, top_similarity, latency_ms, tokens_in, tokens_out, cost_estimate, eval_run_fk (nullable), created_at | the **snapshot of each answer**: never edited after it's written | T5 |
+| `query_results` | query_fk, chunk_fk, rank, similarity, sent_to_llm | everything retrieved, cited or not (for retrieval evaluation) | T5 |
+| `citations` | query_fk, chunk_fk, **record_version_fk**, page, order | chunk must be in `query_results` for the same query (checked in code) | T5 |
+| `judgements` | query_fk, evaluator_fk, relevance (1–5), faithfulness (1–5), traceable (bool), notes | one per evaluator per query | deferred (MVP: scores kept in the exported CSV) |
+| `golden_questions` | id, question, expected_record_ids[], answerable (bool), notes | written in P2, **before** any testing | deferred (MVP: a JSON file in the repo) |
+| `eval_runs` | id, index_profile, started_by, started_at, finished_at, summary (json) | one row per comparison run | deferred (MVP: queries tagged by profile; results to CSV) |
 
 **Snapshots** (book 3.3): each answer records the exact `record_version` and page it cited. A new version later never changes an old answer's evidence.
 
@@ -162,7 +162,7 @@ Written in Drizzle `schema.ts`. Changes ship as **generated migration files**, n
 5. **Chunk and add a metadata header**: about 500–800 tokens with a small overlap; never across a page boundary, so every chunk has a page or section. Each chunk gets a header built by one function from its record's metadata:
    - `full` profile: Record ID, title, document type, policy area, keywords, authoring agency, date approved, summary, evidence context.
    - `minimal` profile (evaluation only): title only.
-6. **Embed** header + chunk text with Voyage in batches; store in `chunks.embedding`. The app embeds the `full` profile on upload; the `minimal` profile is embedded only by an evaluation run (T16).
+6. **Embed** header + chunk text with Voyage in batches; store in `chunks.embedding`. The app embeds the `full` profile on upload; the `minimal` profile is embedded only by an evaluation run (T7).
 7. **Status**: `pending → processing → ready | failed`. Failures are logged with a reason and can be retried. A version becomes searchable only when `ready` and the record's metadata is complete.
 8. **Metadata edits** rebuild the `full` headers and re-embed that record's chunks (the file itself is never touched).
 
@@ -174,7 +174,7 @@ Written in Drizzle `schema.ts`. Changes ship as **generated migration files**, n
 
 1. **Rate limit** (per user, in the database) → **validate** the question (length 5–500 characters).
 2. **Embed** the question (Voyage).
-3. **Filtered vector search** in one SQL query: `metadata_complete AND status IN (active, superseded) AND classification ≤ user.clearance AND processing_status = ready AND index_profile = 'full'`, top **k = 8** by cosine similarity. Optional filters: policy area, document type, date range. (T10 exposes this step alone as `/api/search`.)
+3. **Filtered vector search** in one SQL query: `metadata_complete AND status IN (active, superseded) AND classification ≤ user.clearance AND processing_status = ready AND index_profile = 'full'`, top **k = 8** by cosine similarity. Optional filters (policy area, document type, date range) are **deferred** after the MVP. (T5 exposes this step alone as `/api/search`.)
 4. **Evidence gate**: if the best similarity is below **threshold τ**, return *"Insufficient evidence in the records"* **without calling the LLM**. This saves cost and avoids guesses. τ is set during evaluation.
 5. **Prompt** Claude with numbered passages (each with Record ID, title, version, page) and strict rules: answer only from these passages; cite passage numbers for every claim; if they don't support an answer, set `sufficient: false`. Output is **JSON**: `{ sufficient, answer, citations: [passageNo…] }`.
 6. **Citation check (server code, not AI)**: parse the JSON. Every cited passage must be one of the k sent. Drop any that aren't. If no valid citations remain, or `sufficient` is false, the answer becomes **insufficient evidence**.
@@ -189,17 +189,17 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 
 | Checklist item | Where it lives | Ticket |
 |---|---|---|
-| Explicit access rule on every route; ownership and clearance checks | `lib/auth/guard.ts`; clearance filter inside the retrieval SQL | T3, T10 |
+| Explicit access rule on every route; ownership and clearance checks | `lib/auth/guard.ts`; clearance filter inside the retrieval SQL | T2, T5 |
 | All input validated with Zod | `lib/validation/*.ts`, one schema per route | every ticket |
 | No `sql.raw` with user input | Drizzle query builder + reviewer check | every ticket |
-| Rate limits on sign-in, uploads, `/api/search`, `/api/ask`, evaluation runs, counted in the database | `rate_limit_buckets` + `lib/rate-limit.ts` | T4 (helper), T7, T10, T11, T16 (applied) |
-| Cookies HttpOnly, Secure, SameSite; Origin check on changes; no GET changes data | Managed sign-in + middleware | T3 |
+| Rate limits on sign-in, uploads, `/api/search`, `/api/ask`, evaluation runs, counted in the database | `rate_limit_buckets` + `lib/rate-limit.ts` | T2 (helper), T4, T5, T7 (applied) |
+| Cookies HttpOnly, Secure, SameSite; Origin check on changes; no GET changes data | Managed sign-in + middleware | T2 |
 | No secret in code, repo or `NEXT_PUBLIC_` variables | Server-only env vars; `.gitignore` covers `.env*` | T1 |
 | Responses return only the fields the screen needs | Explicit `select` in every query | every ticket |
-| Generic user errors with a reference code; detail goes to logs | `lib/errors.ts` | T1 (helper), T4 |
-| Sign-in messages don't reveal whether an account exists | Managed sign-in config | T3 |
-| Production browser source maps off | Next.js default; checked in review | T18 |
-| Only server code touches the database | Connection string is server-only | T2 |
+| Generic user errors with a reference code; detail goes to logs | `lib/errors.ts` | T1 (helper), T2 |
+| Sign-in messages don't reveal whether an account exists | Managed sign-in config | T2 |
+| Production browser source maps off | Next.js default; checked in review | T8 |
+| Only server code touches the database | Connection string is server-only | T1 |
 
 **Project-specific:** no classified, restricted or personal records are uploaded or sent to AI providers. Files are never public; the AI never edits records or metadata.
 
@@ -208,10 +208,10 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 ## 10. Cost controls
 
 - A hard spending limit plus email alerts at both Anthropic and Voyage. Separate dev and prod keys. (P1)
-- A per-user question limit (e.g. 30 per hour) and upload limit, counted in the database. (T4, T7, T11)
-- The evidence gate (8.4) skips the LLM when retrieval is weak. (T11)
-- Token use and a cost estimate are logged per query (T11) and **shown on the dashboard (T14) and in evaluation exports (T15, T16)**.
-- The `minimal` profile is embedded only during evaluation runs, never on every upload. (T16)
+- A per-user question limit (e.g. 30 per hour) and upload limit, counted in the database. (T2, T4, T5)
+- The evidence gate (8.4) skips the LLM when retrieval is weak. (T5)
+- Token use and a cost estimate are logged per query (T5) and **shown on the dashboard (T7) and in evaluation exports (T7)**.
+- The `minimal` profile is embedded only during evaluation runs, never on every upload. (T7)
 
 ---
 
@@ -223,9 +223,9 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 | Preview | Vercel preview per branch, **from ticket 1** | Neon branch, **never production** | preview keys in Vercel |
 | Production | Vercel, `main` only, **from ticket 18** | Neon production | prod keys in Vercel only |
 
-- Deploy path: feature branch → preview → smoke test + review by a different model → merge. Until T18, `main` deploys to a non-production Vercel environment; T18 switches on production.
+- Deploy path: feature branch → preview → smoke test + review by a different model → merge. Until T8, `main` deploys to a non-production Vercel environment; T8 switches on production.
 - Migrations: `npm run db:generate` → review the file → rehearse on a Neon branch → I apply to production. Changes are additive first.
-- Backups: note the Neon restore window; one export restored into an empty database to prove it works. (T18)
+- Backups: note the Neon restore window. The restore drill is **deferred** until before any real use.
 - Required env vars: `DATABASE_URL`, `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back), auth config.
 
 ---
@@ -259,7 +259,7 @@ tests/           (unit + route tests; golden question set for evaluation)
 
 - **Golden set** (P2): about 30 questions written **before testing**. Each is tagged with the record(s) that should answer it, plus about 10 questions the collection *cannot* answer. Stored in `golden_questions`.
 - **Measures** (from the brief): metadata completeness %, retrieval accuracy (expected record in top-k), relevance (1–5), faithfulness (1–5), traceability (% answers with valid citations), correct refusals (% unanswerable questions marked insufficient), latency and cost per query.
-- **Comparison run** (the research claim, T16): the same golden questions over the same documents, run twice:
+- **Comparison run** (the research claim, T7): the same golden questions over the same documents, run twice:
   - **Full**: chunks embedded with the full metadata header (section 7.5).
   - **Minimal**: chunks embedded with the title-only header.
   Everything else is held constant: same chunks, embedding model, k, τ, prompt and LLM. Each run writes an `eval_runs` row and tags its queries, so results are comparable side by side and exportable as CSV. This shows whether records readiness changes AI retrieval.
@@ -279,39 +279,26 @@ tests/           (unit + route tests; golden question set for evaluation)
 
 ---
 
-## 15. Tickets (full cards in `TICKETS.md`)
+## 15. Tickets (MVP: 8 tickets; full cards in `TICKETS.md`)
 
-**Prep (not code):** P1 decisions, accounts and spending limits · P2 sample collection and golden questions.
+**Prep (not code):** P1 accounts and spending limits · P2 sample collection and golden questions.
 
-| # | Ticket | Builds sections |
-|---|---|---|
-| **A. Foundation** | | |
-| T1 | Skeleton + first preview deploy | 9, 11, 12, 14 |
-| T2 | Neon + Drizzle: users, records, record_versions, audit_log | 6, 11 |
-| T3 | Sign-in, roles, clearance guard (404 rule); one seed user per role | 3, 4, 9 |
-| T4 | Guardrails: DB rate limiting, audit logging, error reference codes | 6, 9, 10 |
-| **B. Records standard** | | |
-| T5 | Metadata standard module + completeness function | 0, 6 |
-| T6 | Register record, edit metadata, records list with completeness flag | 4, 5, 6 |
-| T7 | Record detail + upload version: checksum, private Blob, append-only, file route | 4, 5, 6, 7.1–7.3 |
-| **C. Ingestion** | | |
-| T8 | Extraction + chunking with page/section | 7.4–7.5 |
-| T9 | Metadata header + pgvector + embeddings, processing status, retry | 6, 7.5–7.8 |
-| **D. Retrieval and answers** | | |
-| T10 | Filtered vector search (clearance in SQL), passages only | 3, 5, 8.1–8.3 |
-| T11 | Answer pipeline: gate, Claude JSON, citation check, query log | 6, 8.4–8.7, 10 |
-| T12 | Search page: answer card, citation chips, excerpts, filters | 4, 8.8 |
-| T13 | Verification page with original file at cited page | 4, 5 |
-| **E. Evaluation and launch** | | |
-| T14 | Dashboard tiles (incl. completeness % and cost) | 4, 10 |
-| T15 | Evaluation page: query log, judgements, CSV export | 4, 5, 13 |
-| T16 | Comparison run: full vs minimal metadata | 6, 7.5, 13 |
-| T17 | Admin users page | 3, 4, 5 |
-| T18 | Production go-live: smoke test, prod DB, restore drill, limits check | 9, 10, 11 |
+| # | Ticket | Merged from v0.2 | Builds sections |
+|---|---|---|---|
+| T1 | **Foundation**: skeleton, Neon + Drizzle core tables, error helpers, preview deploy | T1, T2 | 6, 9, 11, 12, 14 |
+| T2 | **Access**: sign-in, roles, clearance guard (404 rule), DB rate limits, audit log, seed users | T3, T4 | 3, 4, 6, 9, 10 |
+| T3 | **Records standard**: metadata module, completeness, register / edit / list records | T5, T6 | 0, 4, 5, 6 |
+| T4 | **Ingestion**: upload version, private Blob, extract, chunk, metadata header, embed, status | T7, T8, T9 | 5, 6, 7 |
+| T5 | **Grounded answers**: filtered search (clearance in SQL), gate, Claude, citation check, query log | T10, T11 | 3, 5, 6, 8.1–8.7, 10 |
+| T6 | **Search and verification pages** | T12, T13 | 4, 5, 8.8 |
+| T7 | **Dashboard and evaluation**: tiles, query log CSV, full vs minimal comparison script | T14, T15, T16 | 4, 10, 13 |
+| T8 | **Go-live**: production database, smoke test, spending limits checked | T18 | 9, 10, 11 |
 
-**Highest risk:** T10 (access leak) and T11 (unsupported answers). Each needs its own tests, including **three questions the records cannot answer**.
+**Deferred after the MVP:** admin users page (users added by seed script), evaluator scoring screen and `judgements` table (scores kept in the CSV), search filters, retry button for failed processing (re-upload instead), `golden_questions` / `eval_runs` tables (JSON file + CSV), backup restore drill.
 
-**Review checkpoints with you:** after T4 (foundation live on preview), T9 (samples processed), T13 (question → answer → verified citation: demo-ready), T16 (evaluation results for the report).
+**Highest risk:** T5 (access leak and unsupported answers). It keeps its full test set, including **three questions the records cannot answer**.
+
+**Review checkpoints with you:** after T2, T4, T6 (demo-ready), T7 (report results).
 
 ---
 
@@ -327,5 +314,6 @@ tests/           (unit + route tests; golden question set for evaluation)
 
 ## 17. Change log
 
+- **v0.3 (4 Dec 2026):** MVP cut from 18 to 8 tickets by merging; deferred the admin users page, scoring screen, search filters, processing retry, evaluation tables and restore drill (section 15). Ticket references across sections renumbered. Hosting and builds on Vercel (project `policy-evidence-mvp`, Singapore); builds and tests run in a Vercel Sandbox.
 - **v0.2 (3 Dec 2026):** D1–D5 decided; added D6 (metadata header in embeddings), D7 (no background job; 20 MB cap), D8 (TICKETS.md as the ticket spec). `audit_log` moved into the first migration. Added `index_profile`, `header_text`, cost estimate, `golden_questions`, `eval_runs`. Added `/api/search` and `/api/evaluation/runs`. Preview deploys from T1. Section 15 replaced with 18 tickets mapped to sections; full cards in TICKETS.md. Docs live at the repo root (existing layout).
 - **v0.1 (3 Dec 2026):** first draft.
