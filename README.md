@@ -6,6 +6,8 @@ more available, reliable, accessible and traceable through AI-assisted retrieval
 > **AI readiness begins with records readiness.**
 
 - `BRIEF.md`: one-page brief (purpose, scope, user stories, rules that must never break)
+- `ARCHITECTURE.md`: build plan and source of truth (decisions, data model, pipelines, security)
+- `TICKETS.md`: the 18 build tickets and 2 prep tasks, each mapped to ARCHITECTURE.md sections
 - `AGENTS.md`: house rules for the AI coding agent (`CLAUDE.md` points to it)
 - `docs/PROJECT_BRIEF.md`: full project brief, including the records standard
 
