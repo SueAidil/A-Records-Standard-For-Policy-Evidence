@@ -8,7 +8,8 @@ export default function Home() {
         version and page, or a plain &ldquo;insufficient evidence&rdquo;.
       </p>
       <p className="mt-6 text-sm text-slate-500">
-        Foundation build (ticket 1). System status: <a className="text-teal-700 underline" href="/api/health">/api/health</a>
+        <a className="font-medium text-teal-700 underline" href="/sign-in">Sign in</a> (invited users only) · System status:{" "}
+        <a className="text-teal-700 underline" href="/api/health">/api/health</a>
       </p>
       <p className="mt-10 border-t pt-4 text-xs text-slate-500">
         Research demonstration only. Not an approved KPM or Government of Malaysia system. Public or synthetic records only.

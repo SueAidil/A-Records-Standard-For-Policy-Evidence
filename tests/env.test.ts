@@ -23,3 +23,16 @@ describe("server environment", () => {
     }
   });
 });
+
+describe("auth environment", () => {
+  it("requires a cookie secret of at least 32 characters, without echoing it", () => {
+    const short = "too-short-secret";
+    expect(() => parseServerEnv({ NEON_AUTH_COOKIE_SECRET: short })).toThrow(/NEON_AUTH_COOKIE_SECRET/);
+    try {
+      parseServerEnv({ NEON_AUTH_COOKIE_SECRET: short });
+    } catch (e) {
+      expect(String(e)).not.toContain(short);
+    }
+    expect(parseServerEnv({ NEON_AUTH_COOKIE_SECRET: "x".repeat(32) }).NEON_AUTH_COOKIE_SECRET).toHaveLength(32);
+  });
+});
