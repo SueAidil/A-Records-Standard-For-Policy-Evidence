@@ -31,7 +31,7 @@
 ### P1. Accounts and spending limits
 - [x] GitHub repo ready
 - [x] Vercel project `policy-evidence-mvp` linked to the repo; functions and sandboxes in **Singapore (sin1)**
-- [ ] **Neon** added from the Vercel project's Storage tab: region Singapore, preview branches on (sets `DATABASE_URL`)
+- [x] **Neon** project `policy-evidence-db` (Singapore): `main` for production (T8), `dev` for previews; `DATABASE_URL` set for previews only
 - [ ] Vercel Blob **private** store (needed by T4; fallback Cloudflare R2, D3)
 - [ ] Anthropic and Voyage (or AI Gateway) keys with hard spending limits and alerts (needed by T4/T5)
 
@@ -49,7 +49,7 @@
   - Next.js 15 (App Router) + TypeScript strict + Tailwind 4 + Zod; ESLint, type check and Vitest
   - `lib/errors.ts` (generic message + reference code), `lib/log.ts`, `lib/env.ts` (server env validated, never echoed)
   - Drizzle schema with constraints: unique Record ID and email; fixed lists for role, clearance, status, classification, processing status, file format; unique (record, version label), unique (record, checksum), one current version per record
-  - First migration **generated** (`db/migrations/0000_core_tables.sql`); **applied by you** to the Neon dev/preview branch
+  - First migration **generated** (`db/migrations/0000_core_tables.sql`); applied to the Neon `dev` branch only, with your OK (4 Dec 2026)
   - `/api/health` reports whether the database is reachable (returns no data)
   - Docs at the repo root; existing `mockups/` untouched
 - **Acceptance:** preview link loads; `/api/health` shows `database: ok` once Neon is added and the migration applied; lint, type check, tests and build pass.

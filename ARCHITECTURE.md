@@ -226,6 +226,7 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 - Deploy path: feature branch → preview → smoke test + review by a different model → merge. Until T8, `main` deploys to a non-production Vercel environment; T8 switches on production.
 - Migrations: `npm run db:generate` → review the file → rehearse on a Neon branch → I apply to production. Changes are additive first.
 - Backups: note the Neon restore window. The restore drill is **deferred** until before any real use.
+- **Database set-up (4 Dec 2026):** Neon project `policy-evidence-db` (Singapore, Postgres 17) with branches `main` (production, empty until T8) and `dev` (previews; migration 0000 applied). `DATABASE_URL` is a **sensitive, preview-only** Vercel variable pointing at `dev`. Neon is connected directly (Neon connector), not through the Vercel Marketplace, so per-preview database branches are not automatic: all previews share `dev`.
 - Required env vars: `DATABASE_URL`, `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back), auth config.
 
 ---
