@@ -228,7 +228,7 @@ If the AI provider is down, return 503 with a plain message. Never invent an ans
 - Backups: note the Neon restore window. The restore drill is **deferred** until before any real use.
 - **Database set-up (4 Dec 2026):** Neon project `policy-evidence-db` (Singapore, Postgres 17) with branches `main` (production, empty until T8) and `dev` (previews; migration 0000 applied). `DATABASE_URL` is a **sensitive, preview-only** Vercel variable pointing at `dev`. Neon is connected directly (Neon connector), not through the Vercel Marketplace, so per-preview database branches are not automatic: all previews share `dev`.
 - **Sign-in set-up (T2):** Neon Auth (Managed Better Auth, `@neon/auth`) enabled on the `dev` branch: email + password only, **sign-up disabled**, shared Google sign-in removed, password reset by emailed link (Neon's shared sender), sessions revoked on reset. Trusted origin: the `ticket-2-access` preview alias (each new preview alias must be added). Test users: one per role, linked in `users`; people set their own passwords at `/forgot-password`.
-- Required env vars: `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (created by the owner in Vercel, never handled by the AI agent), `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back).
+- Required env vars: `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (required in production, set by the owner at T8; on previews, if unset, derived on the server from `DATABASE_URL` so no one handles a secret value), `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `BLOB_READ_WRITE_TOKEN` (or R2 keys if D3 falls back).
 
 ---
 

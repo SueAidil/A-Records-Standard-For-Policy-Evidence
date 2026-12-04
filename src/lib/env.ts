@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import { z } from "zod";
 
 /**
@@ -35,4 +37,17 @@ export function parseServerEnv(source: Record<string, string | undefined>): Serv
 
 export function getServerEnv(): ServerEnv {
   return parseServerEnv(process.env);
+}
+
+/**
+ * Cookie secret for Neon Auth.
+ * - An explicit NEON_AUTH_COOKIE_SECRET always wins, and is REQUIRED in production (T8).
+ * - On previews/dev only, if none is set, one is derived on the server from DATABASE_URL (itself a
+ *   sensitive server variable), so no person or AI agent ever has to handle a secret value.
+ *   Changing the database password therefore signs everyone out of previews.
+ */
+export function resolveCookieSecret(env: ServerEnv, vercelEnv: string | undefined): string | undefined {
+  if (env.NEON_AUTH_COOKIE_SECRET) return env.NEON_AUTH_COOKIE_SECRET;
+  if (vercelEnv === "production" || !env.DATABASE_URL) return undefined;
+  return createHash("sha256").update(`neon-auth-cookie-v1:${env.DATABASE_URL}`).digest("base64url");
 }
