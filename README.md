@@ -20,8 +20,11 @@ Uses public or synthetic sample records only.
 - `db/migrations/`: generated SQL migrations (reviewed and applied by the project owner)
 - `tests/`: Vitest tests. Run `npm test`; `npm run build` runs lint, type check and the production build
 
-## Screen mockups
+## Screen mockups (retired)
 
-- `mockups/`: 9 clickable static HTML screens (deployable to Vercel; set the project's Root Directory to `mockups`)
-- `design/`: the source of those screens from the Claude Design canvas
+The clickable mockups site has been taken offline (Vercel project `policy-evidence-mockups` is paused,
+4 Dec 2026) now that the real app is being built. The files are kept as design reference:
+
+- `mockups/`: the 9 static HTML screens
+- `design/`: their source from the Claude Design canvas
 - `scripts/export_mockups.py`: rebuilds `mockups/` from `design/`
