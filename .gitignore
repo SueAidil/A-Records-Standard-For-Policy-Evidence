@@ -15,3 +15,6 @@ build/
 /uploads/
 *.log
 .DS_Store
+next-env.d.ts
+*.tsbuildinfo
+coverage/
