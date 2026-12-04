@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/auth/guard";
@@ -33,9 +34,14 @@ export default async function MePage() {
         You can see records classified at or below <strong>{user.clearance}</strong>. Anything above it does not
         appear anywhere in the app.
       </p>
-      <form action={signOutAction} className="mt-8">
-        <button className="rounded-md border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100">Sign out</button>
-      </form>
+      <div className="mt-8 flex items-center gap-3">
+        <Link href="/" className="rounded-md border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100">
+          Home
+        </Link>
+        <form action={signOutAction}>
+          <button className="rounded-md border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100">Sign out</button>
+        </form>
+      </div>
     </main>
   );
 }

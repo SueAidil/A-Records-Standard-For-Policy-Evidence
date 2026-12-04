@@ -40,7 +40,7 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
     log("error", "sign-in failed unexpectedly", { err });
     return { error: GENERIC };
   }
-  redirect("/me");
+  redirect("/");
 }
 
 const resetRequestSchema = z.object({ email: z.string().trim().toLowerCase().email().max(254) });
@@ -101,5 +101,5 @@ export async function signOutAction(): Promise<void> {
   } catch (err) {
     log("error", "sign-out failed", { err });
   }
-  redirect("/sign-in");
+  redirect("/");
 }
